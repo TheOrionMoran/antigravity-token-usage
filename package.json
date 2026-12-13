@@ -1,0 +1,36 @@
+{
+  "name": "antigravity-token-usage",
+  "version": "1.0.0",
+  "description": "Daily and weekly token usage dashboard for Google Antigravity (MCP App).",
+  "author": "OrionMoran",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/OrionMoran/antigravity-token-usage.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "antigravity",
+    "mcp",
+    "mcp-app",
+    "token-usage"
+  ],
+  "scripts": {
+    "build:ui": "node ui/build.mjs",
+    "dev:ui": "node ui/build.mjs --watch",
+    "start": "node server/index.mjs",
+    "test": "node --test",
+    "dev:scan": "node -e \"import('./server/scanner.mjs').then(m => console.log(m.buildTextSummary(m.scanTokenUsage({ days: 14 }))))\"",
+    "link:plugin": "node scripts/link-plugin.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "^1.0.0",
+    "esbuild": "^0.25.0"
+  }
+}

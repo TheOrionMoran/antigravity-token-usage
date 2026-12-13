@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "stats": {
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/server/index.mjs"]
+    }
+  }
+}
